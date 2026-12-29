@@ -57,16 +57,17 @@ export function RestaurantInfoSection({ restaurant, language, isOpen, localTimeL
   return (
     <section
       id="info"
-      className="bg-white/75 border-t border-border py-10 sm:py-14"
+      className="da-info py-14 sm:py-20"
       aria-labelledby="about-title"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
         {/* About + Opening Hours */}
-        <div id="about" className="lg:col-span-6 space-y-6">
-          <div className="space-y-2.5">
+        <div id="about" className="lg:col-span-6 space-y-8 da-reveal">
+          <div className="space-y-4">
+            <span className="da-sprig" aria-hidden="true" />
             <h2
               id="about-title"
-              className={`text-2xl sm:text-3xl font-bold text-forest ${
+              className={`text-3xl sm:text-5xl font-bold text-forest ${
                 language === 'ar' ? 'font-heading-ar' : 'font-heading-en'
               }`}
             >
@@ -75,7 +76,7 @@ export function RestaurantInfoSection({ restaurant, language, isOpen, localTimeL
             <p className="text-sm sm:text-base text-body-ink leading-relaxed">{description}</p>
           </div>
 
-          <div className="bg-surface border border-border rounded-2xl p-5 space-y-4">
+          <div className="da-card da-card-light space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-forest font-bold text-base">
                 <Clock className="w-5 h-5 text-gold-ink" aria-hidden="true" />
@@ -102,12 +103,13 @@ export function RestaurantInfoSection({ restaurant, language, isOpen, localTimeL
               {openingHoursRows.map((row) => (
                 <div
                   key={row.id}
-                  className="flex items-center justify-between gap-4 py-1.5 border-b border-border/70 last:border-b-0"
+                  className="da-hours-row flex items-center justify-between gap-4 py-1.5"
                 >
-                  <span className="text-body-ink">
+                  <span className="text-body-ink whitespace-nowrap">
                     {row.daysLabel}
                   </span>
-                  <span className="font-semibold text-forest">
+                  <span className="da-leader" aria-hidden="true" />
+                  <span className="font-semibold text-forest whitespace-nowrap">
                     {row.hoursLabel}
                   </span>
                 </div>
@@ -124,13 +126,13 @@ export function RestaurantInfoSection({ restaurant, language, isOpen, localTimeL
         </div>
 
         {/* Location + Contact Shortcuts */}
-        <div id="contact" className="lg:col-span-6 space-y-6">
-          <div className="bg-surface border border-border rounded-2xl p-5 space-y-2">
+        <div id="contact" className="lg:col-span-6 space-y-6 da-reveal" style={{ '--i': 1 }}>
+          <div className="da-visit space-y-2">
             <div className="flex items-center gap-2 text-forest font-bold text-base">
               <MapPin className="w-5 h-5 text-gold-ink" aria-hidden="true" />
               <h3>{t.info.visitUs}</h3>
             </div>
-            <p className="text-base font-semibold text-forest">{location}</p>
+            <p className={`text-3xl sm:text-4xl font-bold text-forest ${language === 'ar' ? 'font-heading-ar' : 'font-heading-en'}`}>{location}</p>
           </div>
 
           {contactItems.length > 0 && (
@@ -146,10 +148,10 @@ export function RestaurantInfoSection({ restaurant, language, isOpen, localTimeL
                         href={contact.href}
                         target={contact.external ? '_blank' : undefined}
                         rel={contact.external ? 'noreferrer' : undefined}
-                        className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-white border border-input-border hover:border-forest transition-colors shadow-xs"
+                        className="da-contact flex flex-wrap items-center justify-between gap-3 p-4"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-lg bg-forest text-gold flex items-center justify-center shrink-0">
+                          <div className="da-contact-icon w-10 h-10 bg-forest text-gold flex items-center justify-center shrink-0">
                             <Icon className="w-4 h-4" aria-hidden="true" />
                           </div>
                           <div className="min-w-0">

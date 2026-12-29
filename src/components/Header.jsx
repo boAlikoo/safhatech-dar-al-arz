@@ -16,7 +16,7 @@ export function Header({
   t,
 }) {
   return (
-    <header className="site-header sticky top-0 z-40 bg-forest/95 backdrop-blur-md border-b border-gold/30 text-white">
+    <header className="site-header da-header sticky top-0 z-40 bg-forest text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 max-sm:px-3">
         {/* Restaurant Logo */}
         <a
@@ -38,21 +38,21 @@ export function Header({
         >
           <a
             href="#menu"
-            className="inline-flex items-center gap-1.5 px-2 lg:px-3.5 py-2 rounded-lg text-sm font-medium text-ivory hover:text-gold hover:bg-white/5 transition-colors"
+            className="da-nav-link inline-flex items-center gap-1.5 px-2 lg:px-3.5 py-2 text-sm font-medium text-ivory hover:text-gold transition-colors"
           >
             <UtensilsCrossed className="w-4 h-4 text-gold" aria-hidden="true" />
             <span>{t.nav.menu}</span>
           </a>
           <a
             href="#about"
-            className="inline-flex items-center gap-1.5 px-2 lg:px-3.5 py-2 rounded-lg text-sm font-medium text-ivory hover:text-gold hover:bg-white/5 transition-colors"
+            className="da-nav-link inline-flex items-center gap-1.5 px-2 lg:px-3.5 py-2 text-sm font-medium text-ivory hover:text-gold transition-colors"
           >
             <Info className="w-4 h-4 text-gold" aria-hidden="true" />
             <span>{t.nav.about}</span>
           </a>
           <a
             href="#contact"
-            className="inline-flex items-center gap-1.5 px-2 lg:px-3.5 py-2 rounded-lg text-sm font-medium text-ivory hover:text-gold hover:bg-white/5 transition-colors"
+            className="da-nav-link inline-flex items-center gap-1.5 px-2 lg:px-3.5 py-2 text-sm font-medium text-ivory hover:text-gold transition-colors"
           >
             <Phone className="w-4 h-4 text-gold" aria-hidden="true" />
             <span>{t.nav.contact}</span>
@@ -136,11 +136,11 @@ export function Header({
               type="button"
               onClick={onOpenCart}
               aria-label={`${t.nav.openCart} (${cartCount})`}
-              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-gold hover:bg-gold-hover text-forest font-semibold text-sm transition-colors shadow-sm cursor-pointer"
+              className="da-cart hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-gold hover:bg-gold-hover text-forest font-semibold text-sm transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" aria-hidden="true" />
               <span>{t.nav.cart}</span>
-              <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-forest text-ivory text-xs font-bold">
+              <span key={cartCount} className="da-count inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-forest text-ivory text-xs font-bold">
                 {cartCount}
               </span>
             </button>

@@ -39,7 +39,7 @@ export function MenuControls({
   return (
     <section
       id="menu"
-      className="menu-controls sticky z-30 bg-ivory border-b border-border py-2.5 sm:py-3"
+      className="menu-controls da-controls sticky z-30 bg-ivory py-2.5 sm:py-3"
       aria-label={t.sections.menuHeading}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-4">
@@ -59,7 +59,7 @@ export function MenuControls({
               value={searchQuery}
               onChange={(event) => onSearchChange(event.target.value)}
               placeholder={t.controls.searchPlaceholder}
-              className="w-full bg-white border border-input-border focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold/50 rounded-xl py-2.5 ps-10 pe-10 text-sm text-charcoal placeholder:text-placeholder shadow-xs"
+              className="da-search w-full py-2.5 ps-10 pe-10 text-sm text-charcoal placeholder:text-placeholder"
             />
             {searchQuery && (
               <button
@@ -76,7 +76,7 @@ export function MenuControls({
 
         {/* Horizontally Scrollable Category Strip on Mobile, Wrapping on Desktop */}
         <div
-          className="flex items-center gap-2 overflow-x-auto no-scrollbar p-0.5 xl:flex-wrap"
+          className="da-tabs flex items-center overflow-x-auto no-scrollbar xl:flex-wrap"
           role="group"
           aria-label={t.sections.menuHeading}
         >
@@ -84,16 +84,10 @@ export function MenuControls({
             type="button"
             aria-pressed={selectedCategoryId === 'all'}
             onClick={() => onSelectCategory('all')}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap border transition-colors cursor-pointer shrink-0 ${
-              selectedCategoryId === 'all'
-                ? 'bg-forest text-white border-forest shadow-xs'
-                : 'bg-white text-charcoal border-input-border hover:border-gold'
-            }`}
+            className="da-tab"
           >
             <LayoutGrid
-              className={`w-4 h-4 ${
-                selectedCategoryId === 'all' ? 'text-gold' : 'text-forest'
-              }`}
+              className="w-4 h-4"
               aria-hidden="true"
             />
             <span>{t.controls.allCategories}</span>
@@ -109,14 +103,10 @@ export function MenuControls({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => onSelectCategory(category.id)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap border transition-colors cursor-pointer shrink-0 ${
-                  isSelected
-                    ? 'bg-forest text-white border-forest shadow-xs'
-                    : 'bg-white text-charcoal border-input-border hover:border-gold'
-                }`}
+                className="da-tab"
               >
                 <Icon
-                  className={`w-4 h-4 ${isSelected ? 'text-gold' : 'text-forest'}`}
+                  className="w-4 h-4"
                   aria-hidden="true"
                 />
                 <span>{language === 'ar' ? category.name.ar : category.name.en}</span>

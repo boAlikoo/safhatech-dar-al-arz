@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./darAlArz.css";
 
 @theme static {
   --color-forest: var(--menu-color-forest);

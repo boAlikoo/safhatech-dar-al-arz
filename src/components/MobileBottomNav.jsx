@@ -35,7 +35,7 @@ export function MobileBottomNav({
             <div className="relative">
               <ShoppingBag className="w-4 h-4 text-gold" aria-hidden="true" />
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -end-2.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">
+                <span key={cartCount} className="da-count absolute -top-1.5 -end-2.5 min-w-[16px] h-4 px-1 rounded-full bg-gold text-forest text-[10px] font-bold flex items-center justify-center">
                   {cartCount}
                 </span>
               )}

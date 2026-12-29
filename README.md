@@ -13,6 +13,10 @@ npm run dev
 
 Open the URL printed by Vite. On Windows, Vite keeps its project-specific dependency cache in the user's temp directory to avoid dependency-cache rename errors inside the Desktop workspace. To refresh the cache, use `npm run dev -- --force`.
 
+## Design and motion
+
+Dar Al Arz has its own look on top of the shared Smart QR Menu engine: a Zahle mountain-house printed menu. The hero shows the name in both languages over the terrace photo, with the opening hours printed on an engraved double-rule card. The category bar uses underline tabs, sections are numbered with their name in both languages, dish prices sit on dotted leaders, the popular dishes form a numbered rail, and dishes fade in as you scroll. The styles live in `src/darAlArz.css` and the reveal hook in `src/hooks/useScrollReveal.js`. Config, data, cart, ordering and utils are unchanged from the master. All motion is turned off when the visitor prefers reduced motion.
+
 ## Verify and build
 
 ```sh

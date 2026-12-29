@@ -8,6 +8,7 @@ import { calculateUnitPriceCents, formatPrice } from '../utils/currency.js';
  */
 export function MenuItemCard({
   item,
+  index = 0,
   language,
   currency,
   lbpRate,
@@ -34,7 +35,7 @@ export function MenuItemCard({
         : null;
 
   return (
-    <article className="bg-white border border-border rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col">
+    <article className="da-dish da-reveal flex flex-col" style={{ '--i': index % 4 }}>
       <div
         onClick={canOpenDetails ? () => onSelectDish(item) : undefined}
         onKeyDown={
@@ -56,7 +57,7 @@ export function MenuItemCard({
             : ''
         }`}
       >
-        <div className="relative aspect-[4/3] w-full bg-photo-mat overflow-hidden">
+        <div className="da-dish-photo relative aspect-[4/3] w-full bg-photo-mat overflow-hidden">
           <DishImage
             src={item.image}
             alt={item.imageAlt?.[language] || title}
@@ -65,33 +66,34 @@ export function MenuItemCard({
             fallbackLabel={t.emptyStates.imageUnavailable}
           />
           {badgeLabel && features.enablePopularAndOffers && (
-            <span className="absolute top-2.5 start-2.5 px-2.5 py-0.5 rounded-md bg-forest/90 text-gold text-[11px] font-semibold tracking-wide">
+            <span className="da-badge absolute top-3 start-3">
               {badgeLabel}
             </span>
           )}
           {hasConfiguredCustomization && features.enableCustomization && (
-            <span className="absolute bottom-2.5 end-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/95 text-forest text-[10px] font-semibold shadow-xs">
+            <span className="da-option absolute bottom-3 end-3 inline-flex items-center gap-1">
               <SlidersHorizontal className="w-3 h-3 text-gold-ink" aria-hidden="true" />
               <span>{t.badges.customizable}</span>
             </span>
           )}
         </div>
 
-        <div className="p-4 flex-1 flex flex-col space-y-1.5">
-          <div className="space-y-0.5">
+        <div className="pt-4 px-1 flex-1 flex flex-col space-y-1.5">
+          <div className="da-dish-line">
             <h3 className="font-semibold text-base text-forest leading-snug line-clamp-2">{title}</h3>
-            <span className="text-xs text-secondary block">{secondaryTitle}</span>
+            <span className="da-leader" aria-hidden="true" />
+            <bdi className="da-price">
+              {formatPrice(calculateUnitPriceCents(item), currency, language, lbpRate)}
+            </bdi>
           </div>
+          <span className="text-xs text-secondary block">{secondaryTitle}</span>
           <p className="text-xs sm:text-sm text-body-muted leading-relaxed line-clamp-2 min-h-[3em]">
             {description}
           </p>
         </div>
       </div>
 
-      <div className="px-4 pb-4 pt-2 border-t border-divider flex items-center justify-between flex-wrap gap-2">
-        <span className="font-bold text-base text-forest">
-          {formatPrice(calculateUnitPriceCents(item), currency, language, lbpRate)}
-        </span>
+      <div className="px-1 pb-1 pt-3 flex items-center justify-end flex-wrap gap-2">
 
         {features.enableCart && (
           <button
@@ -106,9 +108,9 @@ export function MenuItemCard({
                 ? t.product.customize
                 : t.product.add
             } ${title}`}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest hover:bg-forest-hover text-ivory text-xs font-semibold transition-colors cursor-pointer"
+            className="da-add"
           >
-            <Plus className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
             <span>
               {hasConfiguredCustomization && features.enableCustomization
                 ? t.product.customize
